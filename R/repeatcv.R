@@ -309,7 +309,7 @@ print.summary.repeatcv <- function(x,
 # Prints using shell echo from inside mclapply when run in Rstudio
 cat_parallel <- function(...) {
   if (!checkenv()) return()
-  system(sprintf('echo "%s', paste0(..., '\\c"', collapse = "")))
+  system(sprintf('printf "%%s" "%s"', paste0(..., collapse = "")))
 }
 
 # returns TRUE if in Rstudio or Linux

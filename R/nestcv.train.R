@@ -670,9 +670,9 @@ swapFoldIndex <- function(folds, len = max(unlist(folds))) {
 }
 
 
-# Prints a message using shell echo from inside mclapply when run in Rstudio
+# Prints a message using shell echo from inside mclapply in Rstudio or Linux
 message_parallel <- function(...) {
-  if (Sys.getenv("RSTUDIO") != "1") return()
+  if (!checkenv()) return()
   system(sprintf('echo "%s"', paste0(..., collapse = "")))
 }
 
