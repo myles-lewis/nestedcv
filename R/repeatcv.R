@@ -312,8 +312,9 @@ cat_parallel <- function(...) {
   system(sprintf('printf "%%s" "%s"', paste0(..., collapse = "")))
 }
 
-# returns TRUE if in Rstudio or Linux
+# returns TRUE if in Rstudio, or on Linux/mac outside the mac R GUI (R.app)
 checkenv <- function() {
-  Sys.getenv("RSTUDIO") == "1" || Sys.info()['sysname'] == "Linux"
+  Sys.getenv("RSTUDIO") == "1" ||
+    (.Platform$OS.type == "unix" && .Platform$GUI != "AQUA")
 }
 

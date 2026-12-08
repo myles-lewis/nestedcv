@@ -321,8 +321,8 @@ nestcv.train <- function(y, x,
                                  c("mclapply", "parLapply", "future"))
   }
   
-  if (cv.cores >= 2 & parallel_mode == "mclapply" & 
-      Sys.info()["sysname"] == "Darwin" & Sys.getenv("RSTUDIO") != "1") {
+  if (cv.cores >= 2 & parallel_mode == "mclapply" &
+      .Platform$GUI == "AQUA" & Sys.getenv("RSTUDIO") != "1") {
     verbose <- FALSE  # prevent all messages in mac gui
   }
   
