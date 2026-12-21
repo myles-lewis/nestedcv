@@ -309,11 +309,12 @@ print.summary.repeatcv <- function(x,
 # Prints using shell echo from inside mclapply when run in Rstudio
 cat_parallel <- function(...) {
   if (!checkenv()) return()
-  system(sprintf('echo "%s', paste0(..., '\\c"', collapse = "")))
+  system(sprintf('printf "%%s" "%s"', paste0(..., collapse = "")))
 }
 
-# returns TRUE if in Rstudio or Linux
+# returns TRUE if in Rstudio, or on Linux/mac outside the mac R GUI (R.app)
 checkenv <- function() {
-  Sys.getenv("RSTUDIO") == "1" || Sys.info()['sysname'] == "Linux"
+  Sys.getenv("RSTUDIO") == "1" ||
+    (.Platform$OS.type == "unix" && .Platform$GUI != "AQUA")
 }
 

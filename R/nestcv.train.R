@@ -321,8 +321,8 @@ nestcv.train <- function(y, x,
                                  c("mclapply", "parLapply", "future"))
   }
   
-  if (cv.cores >= 2 & parallel_mode == "mclapply" & 
-      Sys.info()["sysname"] == "Darwin" & Sys.getenv("RSTUDIO") != "1") {
+  if (cv.cores >= 2 & parallel_mode == "mclapply" &
+      .Platform$GUI == "AQUA" & Sys.getenv("RSTUDIO") != "1") {
     verbose <- FALSE  # prevent all messages in mac gui
   }
   
@@ -670,9 +670,9 @@ swapFoldIndex <- function(folds, len = max(unlist(folds))) {
 }
 
 
-# Prints a message using shell echo from inside mclapply when run in Rstudio
+# Prints a message using shell echo from inside mclapply in Rstudio or Linux
 message_parallel <- function(...) {
-  if (Sys.getenv("RSTUDIO") != "1") return()
+  if (!checkenv()) return()
   system(sprintf('echo "%s"', paste0(..., collapse = "")))
 }
 
